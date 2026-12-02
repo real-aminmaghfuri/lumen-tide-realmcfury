@@ -88,7 +88,7 @@ export function createWorld(random) {
   }
 
   function spawnHazard() {
-    if (state.hazards.length >= Math.min(HAZARD.maxAlive, 8 + state.wave * 2)) return;
+    if (state.hazards.length >= Math.min(HAZARD.maxAlive, 10 + state.wave * 3)) return;
     const kind = random.next() < 0.6 ? KIND_INK : KIND_URCHIN;
     const speed = (HAZARD.speed + (state.wave - 1) * HAZARD.speedPerWave) * random.range(0.85, 1.2);
     if (kind === KIND_INK) {
@@ -174,7 +174,7 @@ export function createWorld(random) {
         drift: random.range(4, 14),
       });
     }
-    for (let i = 0; i < 6; i += 1) spawnMote();
+    for (let i = 0; i < 10; i += 1) spawnMote();
   }
 
   function hitPlayer(hazard) {

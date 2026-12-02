@@ -225,6 +225,13 @@ export function stageShot(name, world) {
     const events = world.step(STEP, autopilot(world.state, true), null, false, false);
     if (events & EVENT_OVER) break;
   }
+  // The restart prompt blinks with state.time, and time freezes at death:
+  // the staged frame can land in a blink-off phase with the prompt invisible
+  // (v4). Nudge time forward to the next blink-on peak so the prompt reads.
+  // Staging only — the game itself is untouched.
+  const phase = world.state.time * 3.4;
+  const peak = Math.PI / 2 + Math.ceil((phase - Math.PI / 2) / (2 * Math.PI)) * 2 * Math.PI;
+  world.state.time = peak / 3.4;
   return { screen: SCREEN_OVER, best: world.state.score };
 }
 
