@@ -57,13 +57,16 @@ of this code, taken in headless Chromium at 1280×720:
 
 | file | scene |
 | --- | --- |
-| `1-play.jpg` (cover) | gameplay, wave 1 |
+| `1-play.jpg` (cover) | gameplay, wave 2 — dense, mid surge grab |
 | `2-wave.jpg` | gameplay, wave 4 — thick with ink |
 | `3-over.jpg` | game over with the final score |
-| `4-title.jpg` | title screen |
+| `4-title.jpg` | title screen over live gameplay |
 
 Taken with `scripts/shots.mjs` (development tool, not part of the entry):
 `node scripts/shots.mjs` serves `game/` and screenshots each `?shot=` scene.
+v3 staging picks the liveliest real frame each scene produces (most on
+screen, best spread, a fresh `SURGE +N` popup when one happened) — the
+cover, wave and game-over shots use seed 4242, the title shot seed 20261202.
 
 ## Layout
 
