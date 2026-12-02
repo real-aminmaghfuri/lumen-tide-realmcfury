@@ -28,16 +28,16 @@ export const MOTE = {
   points: 10,
   drift: 26,
   sway: 34,
-  interval: 0.85,
+  interval: 0.55,
   intervalScale: 0.94,
-  minInterval: 0.3,
+  minInterval: 0.22,
 };
 
 /** A surge mote: golden, rare, worth far more, and it spawns near danger. */
 export const SURGE = {
   radius: 15,
   points: 150,
-  everySeconds: 18,
+  everySeconds: 14,
   lifeSeconds: 7,
 };
 
@@ -46,10 +46,10 @@ export const HAZARD = {
   radius: 20,
   speed: 55,
   speedPerWave: 9,
-  interval: 1.5,
+  interval: 1.1,
   intervalScale: 0.9,
-  minInterval: 0.55,
-  maxAlive: 26,
+  minInterval: 0.4,
+  maxAlive: 32,
 };
 
 /** Seconds of play per wave; speeds and spawn rates stop growing at the last wave. */
@@ -62,7 +62,7 @@ export const COMBO = { windowSeconds: 3, max: 8, stepEvery: 4 };
 export const SHATTER_POINTS = 25;
 
 /** How many motes, hazards and particles can exist at once; pools are allocated once, at boot. */
-export const POOL = { motes: 48, hazards: 32, particles: 240, floaters: 24 };
+export const POOL = { motes: 72, hazards: 40, particles: 240, floaters: 24 };
 
 export const PALETTE = {
   deep: '#04101f',
